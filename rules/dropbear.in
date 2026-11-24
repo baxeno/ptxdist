@@ -6,8 +6,8 @@ menuconfig DROPBEAR
 	select LIBC_UTIL
 	select LIBC_CRYPT
 	select GCCLIBS_GCC_S
-	select INITMETHOD
-	select RC_ONCE						if RUNTIME
+	select INITMETHOD					if DROPBEAR_GENKEYS
+	select RC_ONCE						if DROPBEAR_GENKEYS && RUNTIME
 	select BUSYBOX_START_STOP_DAEMON			if DROPBEAR_STARTSCRIPT
 	select BUSYBOX_FEATURE_START_STOP_DAEMON_FANCY		if DROPBEAR_STARTSCRIPT
 	select BUSYBOX_FEATURE_START_STOP_DAEMON_LONG_OPTIONS	if DROPBEAR_STARTSCRIPT
@@ -424,6 +424,17 @@ comment "OpenSSH scp is selected!"
 	depends on OPENSSH_SCP
 
 comment "Runtime options                ---"
+
+config DROPBEAR_GENKEYS
+	bool
+	default y
+	depends on DROPBEAR_DROPBEAR_KEY
+	prompt "generate host keys on first boot"
+	help
+	  Install /etc/rc.once.d/dropbear, which creates the host keys
+	  with dropbearkey on the first boot. Disable it when dropbear is
+	  started with -R, which creates missing host keys on the first
+	  connection, or when the system has no init method of its own.
 
 config DROPBEAR_STARTSCRIPT
 	bool
