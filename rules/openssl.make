@@ -110,6 +110,11 @@ endif
 
 	@$(call install_alternative, openssl, 0, 0, 0644, \
 		/usr/lib/ssl/openssl.cnf)
+ifdef PTXCONF_OPENSSL_USE_CA_CERTIFICATES
+#	# default trust store lookup paths of OpenSSL (OPENSSLDIR=/usr/lib/ssl)
+	@$(call install_link, openssl, /etc/ssl/certs, /usr/lib/ssl/certs)
+	@$(call install_link, openssl, certs/ca-certificates.crt, /usr/lib/ssl/cert.pem)
+endif
 ifdef PTXCONF_OPENSSL_LEGACY
 	@$(call install_alternative, openssl, 0, 0, 0644, \
 		/usr/lib/ossl-modules/legacy.so)

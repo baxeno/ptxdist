@@ -49,4 +49,14 @@ config OPENSSL_LEGACY
 	  commonly fallen out of use, have been deemed insecure by the
 	  cryptography community, or something similar.
 
+config OPENSSL_USE_CA_CERTIFICATES
+	bool "use ca-certificates"
+	default y
+	depends on CA_CERTIFICATES
+	help
+	  Whenether to link the OpenSSL certificate locations to the
+	  location of the ca-certificates. Enable this if you need
+	  OpenSSL to verify TLS certificates and don't provide your
+	  own root certificates.
+
 endif
