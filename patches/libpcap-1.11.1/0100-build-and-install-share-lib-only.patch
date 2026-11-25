@@ -12,10 +12,10 @@ Signed-off-by: Alexander Aring <alex.aring@gmail.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Makefile.in b/Makefile.in
-index 5c5e4083e1ab..3f2d65db812b 100644
+index 0a43ff9b6e3e..2cdfd0da18c6 100644
 --- a/Makefile.in
 +++ b/Makefile.in
-@@ -380,7 +380,7 @@ RELEASE_FILES = $(COMMON_C_SRC) $(HDR) $(MAN1) $(MAN3PCAP_EXPAND) \
+@@ -386,7 +386,7 @@ RELEASE_FILES = $(COMMON_C_SRC) $(HDR) $(MAN1) $(MAN3PCAP_EXPAND) \
  	$(MAN3PCAP_NOEXPAND) $(MANFILE) $(MANMISC) $(EXTRA_DIST) \
  	$(TEST_DIST)
  
@@ -24,7 +24,7 @@ index 5c5e4083e1ab..3f2d65db812b 100644
  
  libpcap.a: $(OBJ)
  	@rm -f $@
-@@ -563,7 +563,7 @@ testprogs: FORCE libpcap.a
+@@ -567,7 +567,7 @@ testprogs: FORCE libpcap.a
  
  FORCE:
  
