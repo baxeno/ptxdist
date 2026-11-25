@@ -15,7 +15,7 @@ menuconfig IMAGE_RAUC
 	  slot with the content from PTXdist's root file system .tgz image.
 
 	  To customize the bundle, copy and adapt the genimage configuration
-	  in configs/images/rauc.config.
+	  in config/images/rauc.config.
 
 if IMAGE_RAUC
 
