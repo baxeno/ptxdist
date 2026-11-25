@@ -4,8 +4,7 @@ config HOST_MESALIB
 	tristate
 	default y if ALLYES
 	select HOST_EXPAT
-	select HOST_LIBCLC			if HOST_MESALIB_CLC
-	select HOST_LLVM			if HOST_MESALIB_CLC
+	select HOST_LLVM_PROJECT		if HOST_MESALIB_CLC
 	select HOST_MAKEDEPEND
 	select HOST_MESON
 	select HOST_LIBDRM			if HOST_MESALIB_PANFROST

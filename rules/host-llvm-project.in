@@ -1,8 +1,13 @@
 ## SECTION=hosttools_noprompt
 
-config HOST_LLVM
+config HOST_LLVM_PROJECT
 	tristate
 	select HOST_CMAKE
 	select HOST_NINJA
 	select HOST_SYSTEM_PYTHON3
+	select HOST_SPIRV_HEADERS
+	select HOST_SPIRV_TOOLS
+	select HOST_SHADERC
 	default y if ALLYES
+
+# vim: ft=kconfig tw=80
