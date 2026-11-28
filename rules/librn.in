@@ -1,4 +1,6 @@
-## SECTION=system_libraries
+## SECTION=staging
+## old section:
+### SECTION=system_libraries
 config LIBRN
 	tristate
 	prompt "librn"
@@ -6,3 +8,6 @@ config LIBRN
 	  Add rn scalable networking readiness notification library
 	  (see http://www.kegel.com/rn)
 
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Upstream is dead.
