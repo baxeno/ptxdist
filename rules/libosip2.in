@@ -1,10 +1,16 @@
-## SECTION=system_libraries
+## SECTION=staging
+## old section:
+### SECTION=system_libraries
 
 menuconfig LIBOSIP2
 	tristate
 	prompt "libosip2                      "
 	help
 	  The GNU oSIP library is an implementation of SIP - rfc3261.
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Needs updating to the latest version.
 
 if LIBOSIP2
 
