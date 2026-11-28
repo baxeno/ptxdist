@@ -1,4 +1,6 @@
-## SECTION=multimedia_sound
+## SECTION=staging
+## old section:
+### SECTION=multimedia_sound
 
 config LIBID3TAG
 	tristate
@@ -10,3 +12,7 @@ config LIBID3TAG
 	  ID3 tag manipulation library with full support for reading
 	  ID3v1, ID3v1.1, ID3v2.2, ID3v2.3, and ID3v2.4 tags, as well
 	  as support for writing ID3v1, ID3v1.1, and ID3v2.4 tags.
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Needs updating to the latest version.
