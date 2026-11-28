@@ -1,6 +1,12 @@
-## SECTION=test_suites
+## SECTION=staging
+## old section:
+### SECTION=test_suites
 config PELTS_TESTS
 	tristate
 	prompt "pelts tests"
 	help
 	  Pengutronix Embedded Linux Test Suite binary test programs
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Upstream is dead.
