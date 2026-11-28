@@ -1,4 +1,6 @@
-## SECTION=debug_tools
+## SECTION=staging
+## old section:
+### SECTION=debug_tools
 
 config LTRACE
 	tristate
@@ -12,3 +14,7 @@ config LTRACE
 	  called by the executed process and the signals received by
 	  that process. It can also intercept and print the system
 	  calls executed by the program.
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Needs updating to the latest version.
