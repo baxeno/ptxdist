@@ -1,2 +1,4 @@
 [binaries]
 llvm-config = 'llvm-config'
+# override the newest Python version that mesalib is searching for
+python3.16 = 'python3'
