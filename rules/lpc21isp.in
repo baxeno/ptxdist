@@ -1,4 +1,6 @@
-## SECTION=applications
+## SECTION=staging
+## old section:
+### SECTION=applications
 
 config LPC21ISP
 	tristate
@@ -6,3 +8,7 @@ config LPC21ISP
 	help
 	  In-circuit programming (ISP) tool for the NXP (Philips) LPC1300 /
 	  LPC1700 / LPC2000 series ARM7 / M0 / M3 microcontrollers
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Upstream is dead.
