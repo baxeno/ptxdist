@@ -15,16 +15,12 @@ PACKAGES-$(PTXCONF_SYSTEMD) += systemd
 #
 # Paths and names
 #
-SYSTEMD_VERSION		:= 261.1
+SYSTEMD_VERSION		:= 261.5
 SYSTEMD_VERSION_MAJOR	:= $(firstword $(subst -, ,$(subst ., ,$(SYSTEMD_VERSION))))
-SYSTEMD_SHA256		:= f9b9da1103d1714703503d1746971ccbeeae945663ef3ede3b7348169b5df064
+SYSTEMD_SHA256		:= b07aeca3386108e39f3841ab7ebcb4f47fc2e11a127ad0c57db1dbd86d044643
 SYSTEMD			:= systemd-$(SYSTEMD_VERSION)
 SYSTEMD_SUFFIX		:= tar.gz
-#ifeq ($(SYSTEMD_VERSION),$(SYSTEMD_VERSION_MAJOR))
 SYSTEMD_URL		:= https://github.com/systemd/systemd/archive/v$(SYSTEMD_VERSION).$(SYSTEMD_SUFFIX)
-#else
-#SYSTEMD_URL		:= https://github.com/systemd/systemd-stable/archive/v$(SYSTEMD_VERSION).$(SYSTEMD_SUFFIX)
-#endif
 SYSTEMD_SOURCE		:= $(SRCDIR)/$(SYSTEMD).$(SYSTEMD_SUFFIX)
 SYSTEMD_DIR		:= $(BUILDDIR)/$(SYSTEMD)
 SYSTEMD_LICENSE		:= GPL-2.0-or-later AND LGPL-2.1-only
