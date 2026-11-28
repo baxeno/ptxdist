@@ -1,4 +1,6 @@
-## SECTION=system_libraries
+## SECTION=staging
+## old section:
+### SECTION=system_libraries
 
 config LIBMEMCACHE
 	tristate
@@ -7,3 +9,6 @@ config LIBMEMCACHE
 	  libmemcache is the C API for memcached(8), a high-performance,
 	  distributed memory object caching system.
 
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Upstream is dead.
