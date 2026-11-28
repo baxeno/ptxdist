@@ -1,4 +1,6 @@
-## SECTION=system_libraries
+## SECTION=staging
+## old section:
+### SECTION=system_libraries
 
 menuconfig LIBSYSFS
 	tristate
@@ -8,6 +10,10 @@ menuconfig LIBSYSFS
 	  provides a tree of system devices. libsysfs provides a
 	  stable programming interface to sysfs and eases querying
 	  system devices and their attributes.
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Needs updating to the latest version.
 
 if LIBSYSFS
 
