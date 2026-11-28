@@ -1,4 +1,6 @@
-## SECTION=system_libraries
+## SECTION=staging
+## old section:
+### SECTION=system_libraries
 config LIBLIST
 	tristate
 	prompt "liblist"
@@ -8,3 +10,6 @@ config LIBLIST
 
 	  	http://www.pengutronix.de/software/liblist/
 
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Upstream is dead.
