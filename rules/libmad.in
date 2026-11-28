@@ -1,4 +1,6 @@
-## SECTION=multimedia_sound
+## SECTION=staging
+## old section:
+### SECTION=multimedia_sound
 
 menuconfig LIBMAD
 	tristate
@@ -15,6 +17,10 @@ menuconfig LIBMAD
 	  * 100% fixed-point (integer) computation
 	  * completely new implementation based on the ISO/IEC 11172-3 standard
 	  * distributed under the terms of the GNU General Public License (GPL)
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Needs updating to the latest version.
 
 choice
 	prompt "Optimize for"
