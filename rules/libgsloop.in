@@ -1,4 +1,6 @@
-## SECTION=system_libraries
+## SECTION=staging
+## old section:
+### SECTION=system_libraries
 config LIBGSLOOP
 	tristate
 	prompt "libgsloop"
@@ -6,3 +8,6 @@ config LIBGSLOOP
 	help
 	  FIXME: This item needs to be documented
 
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Upstream is dead.
