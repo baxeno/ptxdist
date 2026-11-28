@@ -1,4 +1,6 @@
-## SECTION=multimedia_sound
+## SECTION=staging
+## old section:
+### SECTION=multimedia_sound
 
 config MADPLAY
 	tristate
@@ -17,3 +19,7 @@ config MADPLAY
 
 	  All work is done in fixed point, so it even works on
 	  machines without an FPU.
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Upstream is dead.
