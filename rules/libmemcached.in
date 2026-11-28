@@ -1,4 +1,6 @@
-## SECTION=system_libraries
+## SECTION=staging
+## old section:
+### SECTION=system_libraries
 
 menuconfig LIBMEMCACHED
 	tristate
@@ -17,6 +19,10 @@ menuconfig LIBMEMCACHED
 	  partitioning by keys, and to use consistent hashing for
 	  distribution.
 	  You can find more information here: http://tangent.org/552/libmemcached.html
+
+	  STAGING: remove in PTXdist 2027.12.0
+	  Unmaintained in PTXdist for a long time.
+	  Needs updating to the latest version.
 
 	config LIBMEMCACHED_LIBHASHKIT
 		depends on LIBMEMCACHED
