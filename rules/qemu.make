@@ -14,8 +14,8 @@ PACKAGES-$(PTXCONF_ARCH_LP64)-$(PTXCONF_QEMU) += qemu
 #
 # Paths and names
 #
-QEMU_VERSION	:= 11.1.3
-QEMU_SHA256	:= 5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22
+QEMU_VERSION	:= 11.1.4
+QEMU_SHA256	:= 2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458
 QEMU		:= qemu-$(QEMU_VERSION)
 QEMU_SUFFIX	:= tar.xz
 QEMU_URL	:= https://download.qemu.org/$(QEMU).$(QEMU_SUFFIX)
@@ -172,7 +172,7 @@ QEMU_CONF_OPT	:= \
 	--$(call ptx/endis, PTXCONF_QEMU_SDL)-sdl \
 	--disable-sdl-image \
 	--disable-seccomp \
-	--$(call ptx/endis, PTXCONF_GLOBAL_SELINUX)-selinux \
+	--disable-selinux \
 	--enable-slirp \
 	--disable-slirp-smbd \
 	--disable-smartcard \
