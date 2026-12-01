@@ -2,10 +2,12 @@
 
 menuconfig IMAGEMAGICK
 	tristate
-	select ZLIB	if IMAGEMAGICK_USE_ZLIB
-	select LIBPNG	if IMAGEMAGICK_USE_LIBPNG
-	select LIBJPEG	if IMAGEMAGICK_USE_LIBJPEG
-	select LIBWEBP	if IMAGEMAGICK_USE_LIBWEBP
+	select ZLIB		if IMAGEMAGICK_USE_ZLIB
+	select LIBPNG		if IMAGEMAGICK_USE_LIBPNG
+	select LIBJPEG		if IMAGEMAGICK_USE_LIBJPEG
+	select LIBWEBP		if IMAGEMAGICK_USE_LIBWEBP
+	select FFTW		if IMAGEMAGICK_USE_FFTW
+	select FFTW_DOUBLE	if IMAGEMAGICK_USE_FFTW
 	prompt "imagemagick                   "
 	help
 	  ImageMagick® is a software suite to create, edit, compose, or convert
@@ -45,5 +47,11 @@ config IMAGEMAGICK_USE_LIBWEBP
 	prompt "Enable WEBP"
 	help
 	  Enable WEBP support
+
+config IMAGEMAGICK_USE_FFTW
+	bool
+	prompt "Enable FFTW"
+	help
+	  Enable the Fourier transform operators (-fft, -ift)
 
 endif

@@ -101,7 +101,7 @@ IMAGEMAGICK_CONF_OPT := \
 	--without-zstd \
 	--without-autotrace \
 	--without-dps \
-	--without-fftw \
+	--$(call ptx/wwo, PTXCONF_IMAGEMAGICK_USE_FFTW)-fftw \
 	--without-flif \
 	--without-fpx \
 	--without-djvu \
