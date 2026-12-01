@@ -14,17 +14,18 @@ PACKAGES-$(PTXCONF_LIBSYSFS) += libsysfs
 #
 # Paths and names
 #
-LIBSYSFS_VERSION	:= 2.1.0
-LIBSYSFS_SHA256		:= e865de2c1f559fff0d3fc936e660c0efaf7afe662064f2fb97ccad1ec28d208a
+LIBSYSFS_VERSION	:= 2.1.1
+LIBSYSFS_SHA256		:= f7f669d27c997d3eb3f3e014b4c0aa1aa4d07ce4d6f9e41fa835240f2bf38810
 LIBSYSFS		:= sysfsutils-$(LIBSYSFS_VERSION)
 LIBSYSFS_SUFFIX		:= tar.gz
-LIBSYSFS_URL		:= $(call ptx/mirror, SF, linux-diag/$(LIBSYSFS).$(LIBSYSFS_SUFFIX))
+LIBSYSFS_URL		:= https://github.com/linux-ras/sysfsutils/archive/refs/tags/v$(LIBSYSFS_VERSION).$(LIBSYSFS_SUFFIX)
 LIBSYSFS_SOURCE		:= $(SRCDIR)/$(LIBSYSFS).$(LIBSYSFS_SUFFIX)
 LIBSYSFS_DIR		:= $(BUILDDIR)/$(LIBSYSFS)
-LIBSYSFS_LICENSE	:= GPL-2.0-only AND LGPL-2.0-only
+LIBSYSFS_LICENSE	:= GPL-2.0-only AND LGPL-2.1-or-later
 LIBSYSFS_LICENSE_FILES	:= \
-	file://cmd/GPL;md5=d41d4e2e1e108554e0388ea4aecd8d27 \
-	file://lib/LGPL;md5=b75d069791103ffe1c0d6435deeff72e
+	file://cmd/GPL;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
+	file://lib/LGPL;md5=4fbd65380cdd255951079008b364516c \
+	file://include/libsysfs.h;startline=1;endline=22;md5=218b2ef21498fdbdc3287283abc80af3
 
 # ----------------------------------------------------------------------------
 # Prepare
@@ -34,7 +35,9 @@ LIBSYSFS_LICENSE_FILES	:= \
 # autoconf
 #
 LIBSYSFS_CONF_TOOL	:= autoconf
-LIBSYSFS_CONF_OPT	:= $(CROSS_AUTOCONF_USR)
+LIBSYSFS_CONF_OPT	:= \
+	$(CROSS_AUTOCONF_USR) \
+	--with-pci.ids=/usr/share/pci.ids
 
 # ----------------------------------------------------------------------------
 # Target-Install
