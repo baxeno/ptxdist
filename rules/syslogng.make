@@ -16,9 +16,9 @@ PACKAGES-$(PTXCONF_SYSLOGNG) += syslogng
 #
 # Paths and names
 #
-SYSLOGNG_VERSION	:= 4.10.2
-SYSLOG_LIBVERSION	:= 4.10
-SYSLOGNG_SHA256		:= 841503de6c2486e66fd08f0c62ac2568fc8ed1021297f855e8acd58ad7caff76
+SYSLOGNG_VERSION	:= 4.13.0
+SYSLOG_LIBVERSION	:= 4.13
+SYSLOGNG_SHA256		:= e82daa3139d1cd790f2d8f2699c70b56a521d8e5218f7e52633dfad1b1f63297
 SYSLOGNG		:= syslog-ng-$(SYSLOGNG_VERSION)
 SYSLOGNG_SUFFIX		:= tar.gz
 SYSLOGNG_URL		:= https://github.com/balabit/syslog-ng/releases/download/syslog-ng-$(SYSLOGNG_VERSION)/$(SYSLOGNG).$(SYSLOGNG_SUFFIX)
@@ -51,11 +51,10 @@ SYSLOGNG_CONF_OPT	:= \
 	--disable-env-wrapper \
 	--disable-gprof \
 	--disable-memtrace \
-	--enable-dynamic-linking \
-	--disable-mixed-linking \
 	--disable-force-classic-linking \
 	$(GLOBAL_IPV6_OPTION) \
 	--disable-tcp-wrapper \
+	--disable-jemalloc \
 	--$(call ptx/endis, PTXCONF_SYSLOGNG_SPOOF_SOURCE)-spoof-source \
 	--disable-sun-streams \
 	--disable-darwin-osl \
@@ -64,6 +63,7 @@ SYSLOGNG_CONF_OPT	:= \
 	--disable-pacct \
 	--disable-linux-caps \
 	--disable-ebpf \
+	--enable-slog \
 	--disable-gcov \
 	--disable-mongodb \
 	--$(call ptx/endis, PTXCONF_SYSLOGNG_JSON)-json \
@@ -89,6 +89,7 @@ SYSLOGNG_CONF_OPT	:= \
 	--enable-native \
 	--disable-afsnmp \
 	--disable-colored-log \
+	--disable-tests \
 	--disable-stackdump \
 	--disable-all-modules \
 	$(GLOBAL_LARGE_FILE_OPTION) \
