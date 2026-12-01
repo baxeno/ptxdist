@@ -14,14 +14,15 @@ PACKAGES-$(PTXCONF_IMAGEMAGICK) += imagemagick
 #
 # Paths and names
 #
-IMAGEMAGICK_VERSION	:= 7.1.1-12
-IMAGEMAGICK_SHA256	:= a761aa8c3b0690910600ba838d15379b676820f1ed912382d31c9b5da1ca1878
+IMAGEMAGICK_VERSION	:= 7.1.2-36
+IMAGEMAGICK_SHA256	:= 410cab5ed416329290e77cbd7833a76502671ea25a42d1cfe010f9067b27c2d6
 IMAGEMAGICK		:= ImageMagick-$(IMAGEMAGICK_VERSION)
 IMAGEMAGICK_SUFFIX	:= tar.xz
-IMAGEMAGICK_URL		:= https://imagemagick.org/archive/releases/$(IMAGEMAGICK).$(IMAGEMAGICK_SUFFIX)
+IMAGEMAGICK_URL		:= https://github.com/ImageMagick/ImageMagick/releases/download/$(IMAGEMAGICK_VERSION)/$(IMAGEMAGICK).$(IMAGEMAGICK_SUFFIX)
 IMAGEMAGICK_SOURCE	:= $(SRCDIR)/$(IMAGEMAGICK).$(IMAGEMAGICK_SUFFIX)
 IMAGEMAGICK_DIR		:= $(BUILDDIR)/$(IMAGEMAGICK)
-IMAGEMAGICK_LICENSE	:= Apache-2.0
+IMAGEMAGICK_LICENSE	:= ImageMagick
+IMAGEMAGICK_LICENSE_FILES	:= file://LICENSE;md5=1f56ade64cf079aff7232f7dbeaea992
 
 # ----------------------------------------------------------------------------
 # Prepare
@@ -53,24 +54,44 @@ IMAGEMAGICK_QUANTUM_DEPTH := 8
 IMAGEMAGICK_CONF_TOOL := autoconf
 IMAGEMAGICK_CONF_OPT := \
 	$(CROSS_AUTOCONF_USR) \
+	--disable-bounds-checking \
+	--disable-osx-universal-binary \
 	--disable-openmp \
 	--disable-opencl \
 	$(GLOBAL_LARGE_FILE_OPTION) \
 	--enable-shared \
 	--disable-static \
+	--disable-delegate-build \
+	--disable-deprecated \
 	--enable-installed \
-	--enable-cipher \
 	--disable-zero-configuration \
 	--disable-hdri \
+	--enable-dpc \
+	--disable-pipes \
+	--disable-hugepages \
+	--disable-ccmalloc \
+	--disable-efence \
+	--disable-prof \
+	--disable-gprof \
+	--disable-gcov \
+	--disable-legacy-support \
+	--enable-assert \
 	--disable-docs \
+	--enable-cipher \
+	--disable-64bit-channel-masks \
+	--disable-force-cpp \
+	--$(call ptx/endis, PTXDIST_Y2038)-year2038 \
 	--without-dmalloc \
+	--without-gcc-arch \
 	--without-threads \
 	--without-modules \
 	--with-utilities \
 	--with-quantum-depth=$(IMAGEMAGICK_QUANTUM_DEPTH) \
+	--without-frozenpaths \
 	--without-magick-plus-plus \
 	--without-perl \
 	--without-jemalloc \
+	--without-mtmalloc \
 	--without-tcmalloc \
 	--without-umem \
 	--without-bzlib \
@@ -105,6 +126,7 @@ IMAGEMAGICK_CONF_OPT := \
 	--without-raw \
 	--without-rsvg \
 	--without-tiff \
+	--without-uhdr \
 	--$(call ptx/wwo, PTXCONF_IMAGEMAGICK_USE_LIBWEBP)-webp \
 	--without-wmf \
 	--without-xml
@@ -147,6 +169,7 @@ $(STATEDIR)/imagemagick.targetinstall:
 	@$(call install_alternative, imagemagick, 0, 0, 0644, /etc/ImageMagick-7/type-dejavu.xml)
 	@$(call install_alternative, imagemagick, 0, 0, 0644, /etc/ImageMagick-7/type-ghostscript.xml)
 	@$(call install_alternative, imagemagick, 0, 0, 0644, /etc/ImageMagick-7/type-urw-base35.xml)
+	@$(call install_alternative, imagemagick, 0, 0, 0644, /etc/ImageMagick-7/type-urw-base35-type1.xml)
 	@$(call install_alternative, imagemagick, 0, 0, 0644, /etc/ImageMagick-7/type-windows.xml)
 	@$(call install_alternative, imagemagick, 0, 0, 0644, /etc/ImageMagick-7/type.xml)
 
