@@ -14,8 +14,8 @@ PACKAGES-$(PTXCONF_OPENVPN) += openvpn
 #
 # Paths and names
 #
-OPENVPN_VERSION		:= 2.7.1
-OPENVPN_SHA256		:= 9858477ec2894a8a672974d8650dcb1af2eeffb468981a2b619f0fa387081167
+OPENVPN_VERSION		:= 2.7.9
+OPENVPN_SHA256		:= c42a6ed892ddfe2d6e3317a5040f19bec5827564affb2fe3f2b3904a94daacb1
 OPENVPN			:= openvpn-$(OPENVPN_VERSION)
 OPENVPN_SUFFIX		:= tar.gz
 OPENVPN_URL		:= https://github.com/OpenVPN/openvpn/releases/download/v$(OPENVPN_VERSION)/$(OPENVPN).$(OPENVPN_SUFFIX)
@@ -74,10 +74,8 @@ OPENVPN_CONF_OPT	:= \
 	--disable-plugin-auth-pam \
 	--enable-plugin-down-root \
 	--disable-pam-dlopen \
-	--disable-strict \
 	--disable-pedantic \
 	--disable-werror \
-	--disable-strict-options \
 	--$(call ptx/endis, PTXCONF_GLOBAL_SELINUX)-selinux \
 	--$(call ptx/endis, PTXCONF_OPENVPN_SYSTEMD)-systemd \
 	--disable-async-push \
