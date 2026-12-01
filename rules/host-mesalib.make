@@ -38,7 +38,6 @@ HOST_MESALIB_CONF_OPT	:= \
 	-Dbuild-radv-tests=false \
 	-Dbuild-tests=false \
 	-Dcustom-shader-replacement= \
-	-Dd3d-drivers-path=/usr/lib/d3d \
 	-Ddatasources=auto \
 	-Ddisplay-info=disabled \
 	-Ddraw-use-llvm=false \
@@ -50,7 +49,6 @@ HOST_MESALIB_CONF_OPT	:= \
 	-Dexpat=disabled \
 	-Dfreedreno-kmds= \
 	-Dgallium-d3d10-dll-name=libgallium_d3d10 \
-	-Dgallium-d3d10umd=false \
 	-Dgallium-d3d12-graphics=disabled \
 	-Dgallium-d3d12-video=disabled \
 	-Dgallium-drivers=softpipe \
@@ -111,6 +109,7 @@ HOST_MESALIB_CONF_OPT	:= \
 	-Dshared-llvm=disabled \
 	-Dspirv-to-dxil=false \
 	-Dspirv-tools=$(call ptx/endis, PTXCONF_HOST_MESALIB_CLC)d \
+	-Dtorx=false \
 	-Dsplit-debug=disabled \
 	-Dsse2=true \
 	-Dstatic-libclc=[] \
@@ -154,7 +153,8 @@ HOST_MESALIB_MAKE_OPT	+= \
 endif
 ifdef PTXCONF_HOST_MESALIB_IMAGINATION
 HOST_MESALIB_MAKE_OPT	+= \
-	src/imagination/pco/uscgen/pco_clc
+	src/imagination/pco/uscgen/pco_clc \
+	src/imagination/pdsc/pdsc_precomp
 endif
 
 $(STATEDIR)/host-mesalib.install:
@@ -172,6 +172,7 @@ ifdef PTXCONF_HOST_MESALIB_ASAHI
 endif
 ifdef PTXCONF_HOST_MESALIB_IMAGINATION
 	install -D -m755 $(HOST_MESALIB_DIR)-build/src/imagination/pco/uscgen/pco_clc $(HOST_MESALIB_PKGDIR)/usr/bin/pco_clc
+	install -D -m755 $(HOST_MESALIB_DIR)-build/src/imagination/pdsc/pdsc_precomp $(HOST_MESALIB_PKGDIR)/usr/bin/pdsc_precomp
 endif
 	@$(call touch)
 

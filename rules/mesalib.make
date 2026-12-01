@@ -14,8 +14,8 @@ PACKAGES-$(PTXCONF_MESALIB) += mesalib
 #
 # Paths and names
 #
-MESALIB_VERSION	:= 26.2.7
-MESALIB_SHA256	:= 04294f75d22e9f61cd1e050206bc48b3d39366e788f1803a3368e3d5a872ce18
+MESALIB_VERSION	:= 26.3.1
+MESALIB_SHA256	:= 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
 MESALIB		:= mesa-$(MESALIB_VERSION)
 MESALIB_SUFFIX	:= tar.xz
 MESALIB_URL	:= \
@@ -172,7 +172,6 @@ MESALIB_VULKAN_ICDS-y = $(subst gfxstream,gfxstream_vk \
 	,$(MESALIB_VULKAN_LIBS-y) \
 	)
 
-MESALIB_VULKAN_LAYERS-$(PTXCONF_MESALIB_VULKAN_ANTI_LAG)	+= anti-lag
 MESALIB_VULKAN_LAYERS-$(PTXCONF_MESALIB_VULKAN_DEVICE_SELECT)	+= device-select
 ifdef PTXCONF_ARCH_X86
 MESALIB_VULKAN_LAYERS-$(PTXCONF_MESALIB_VULKAN_INTEL_NULLHW)	+= intel-nullhw
@@ -209,7 +208,7 @@ MESALIB_CONF_OPT	:= \
 	-Dallow-broken-lto=false \
 	-Dallow-fallback-for=[] \
 	-Dallow-kcmp=enabled \
-	-Damd-use-llvm=true \
+	-Damd-use-llvm=false \
 	-Damdgpu-virtio=false \
 	-Dandroid-libbacktrace=disabled \
 	-Dandroid-libperfetto=disabled \
@@ -219,7 +218,6 @@ MESALIB_CONF_OPT	:= \
 	-Dbuild-radv-tests=false \
 	-Dbuild-tests=false \
 	-Dcustom-shader-replacement= \
-	-Dd3d-drivers-path=/usr/lib/d3d \
 	-Ddatasources=auto \
 	-Ddisplay-info=enabled \
 	-Ddraw-use-llvm=true \
@@ -231,7 +229,6 @@ MESALIB_CONF_OPT	:= \
 	-Dexpat=enabled \
 	-Dfreedreno-kmds=msm \
 	-Dgallium-d3d10-dll-name=libgallium_d3d10 \
-	-Dgallium-d3d10umd=false \
 	-Dgallium-d3d12-graphics=disabled \
 	-Dgallium-d3d12-video=disabled \
 	-Dgallium-drivers=$(subst $(space),$(comma),$(MESALIB_GALLIUM_DRIVERS-y)) \
@@ -298,6 +295,7 @@ MESALIB_CONF_OPT	:= \
 	-Dsysprof=false \
 	-Dteflon=$(call ptx/truefalse, PTXCONF_MESALIB_TEFLON) \
 	-Dtools=[] \
+	-Dtorx=$(call ptx/truefalse, PTXCONF_MESALIB_TORX) \
 	-Dtu-build-id='' \
 	-Dunversion-libgallium=false \
 	-Dva-libs-path=/usr/lib/dri \
