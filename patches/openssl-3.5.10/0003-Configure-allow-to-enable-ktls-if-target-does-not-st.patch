@@ -28,10 +28,10 @@ Signed-off-by: Michael Olbrich <m.olbrich@pengutronix.de>
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Configurations/10-main.conf b/Configurations/10-main.conf
-index 692eccbfa1dc..225b1ea7032f 100644
+index a6e751859bbd..6001b9ed3a38 100644
 --- a/Configurations/10-main.conf
 +++ b/Configurations/10-main.conf
-@@ -694,7 +694,7 @@ my %targets = (
+@@ -696,7 +696,7 @@ my %targets = (
          shared_target    => "linux-shared",
          shared_cflag     => "-fPIC",
          shared_ldflag    => sub { $disabled{pinshared} ? () : "-Wl,-znodelete" },

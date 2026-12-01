@@ -16,8 +16,8 @@ PACKAGES-$(PTXCONF_OPENSSL) += openssl
 #
 # Paths and names
 #
-OPENSSL_VERSION		:= 3.5.9
-OPENSSL_SHA256		:= 603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
+OPENSSL_VERSION		:= 3.5.10
+OPENSSL_SHA256		:= 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
 OPENSSL			:= openssl-$(OPENSSL_VERSION)
 OPENSSL_SUFFIX		:= tar.gz
 OPENSSL_URL		:= \
@@ -110,11 +110,13 @@ endif
 
 	@$(call install_alternative, openssl, 0, 0, 0644, \
 		/usr/lib/ssl/openssl.cnf)
+
 ifdef PTXCONF_OPENSSL_USE_CA_CERTIFICATES
 #	# default trust store lookup paths of OpenSSL (OPENSSLDIR=/usr/lib/ssl)
 	@$(call install_link, openssl, /etc/ssl/certs, /usr/lib/ssl/certs)
 	@$(call install_link, openssl, certs/ca-certificates.crt, /usr/lib/ssl/cert.pem)
 endif
+
 ifdef PTXCONF_OPENSSL_LEGACY
 	@$(call install_alternative, openssl, 0, 0, 0644, \
 		/usr/lib/ossl-modules/legacy.so)
