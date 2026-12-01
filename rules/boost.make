@@ -80,17 +80,18 @@ BOOST_CONF_OPT	:= \
 	--without-icu \
 	--prefix="$(PKGDIR)/$(BOOST)/usr"
 
-BOOST_ABI	:= sysv
-ifneq ($(PTXCONF_ARCH_ARM)$(PTXCONF_ARCH_ARM64),)
-BOOST_ARCH	:= arm
-BOOST_ABI	:= aapcs
-endif
-ifdef PTXCONF_ARCH_X86
-BOOST_ARCH	:= x86
-endif
-ifdef PTXCONF_ARCH_PPC
-BOOST_ARCH	:= power
-endif
+BOOST_ARCH-$(PTXCONF_ARCH_ARM)		+= arm
+BOOST_ARCH-$(PTXCONF_ARCH_ARM64)	+= arm
+BOOST_ARCH-$(PTXCONF_ARCH_X86)		+= x86
+BOOST_ARCH-$(PTXCONF_ARCH_PPC)		+= power
+BOOST_ARCH-$(PTXCONF_ARCH_MIPS)		+= mips
+BOOST_ARCH-$(PTXCONF_ARCH_RISCV)	+= riscv
+BOOST_ARCH-$(PTXCONF_ARCH_LOONGARCH)	+= loongarch
+
+# sysv unless the architecture has its own ABI
+BOOST_ABI-$(PTXCONF_ARCH_ARM)		+= aapcs
+BOOST_ABI-$(PTXCONF_ARCH_ARM64)		+= aapcs
+BOOST_ABI-$(PTXCONF_ARCH_MIPS)		+= $(call ptx/ifdef,PTXCONF_ARCH_LP64,n64,o32)
 
 # they reinvent their own wheel^Hmake: jam
 # -q: quit on error
@@ -112,9 +113,9 @@ BOOST_JAM	:= \
 	link=shared \
 	toolset=gcc-$(PTXCONF_ARCH_STRING) \
 	target-os=linux \
-	abi=$(BOOST_ABI) \
+	abi=$(or $(BOOST_ABI-y),sysv) \
 	binary-format=elf \
-	architecture=$(BOOST_ARCH) \
+	architecture=$(BOOST_ARCH-y) \
 	address-model=$(call ptx/ifdef, PTXCONF_ARCH_LP64,64,32) \
 	boost.locale.icu=off \
 	$(addprefix --with-,$(BOOST_LIBRARIES-y)) \
