@@ -1,0 +1,10 @@
+## SECTION=multimedia_libs
+
+config VENUS_PROTOCOL
+	tristate
+	select HOST_MESON
+	select HOST_SYSTEM_PYTHON3
+	select HOST_SYSTEM_PYTHON3_MAKO
+	prompt "venus protocol"
+	help
+	  Vulkan serialization protocol
