@@ -23,6 +23,8 @@ menuconfig PIPEWIRE
 	select UDEV
 	select UDEV_LIBUDEV
 	select WEBRTC_AUDIO_PROCESSING1	if PIPEWIRE_ECHO_CANCEL
+	select FFTW			if PIPEWIRE_FFTW
+	select FFTW_SINGLE		if PIPEWIRE_FFTW
 	select LIBSELINUX		if GLOBAL_SELINUX
 	prompt "pipewire                      "
 	help
@@ -42,6 +44,12 @@ config PIPEWIRE_BLUETOOTH
 config PIPEWIRE_ECHO_CANCEL
 	bool
 	prompt "enable echo canceling"
+
+config PIPEWIRE_FFTW
+	bool
+	prompt "use FFTW for the filter-chain convolver"
+	help
+	  Without FFTW the convolver uses the builtin PFFFT.
 
 config PIPEWIRE_GSTREAMER
 	bool
