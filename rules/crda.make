@@ -70,6 +70,8 @@ $(STATEDIR)/crda.install:
 		$(CRDA_PKGDIR)/usr/lib/crda/pubkeys/linville.key.pub.pem
 	@install -vD -m 644 $(CRDA_REGDB_DIR)/pubkeys/sforshee.key.pub.pem \
 		$(CRDA_PKGDIR)/usr/lib/crda/pubkeys/sforshee.key.pub.pem
+	@install -vD -m 644 $(CRDA_REGDB_DIR)/$(CRDA_REGDB)/wens.key.pub.pem \
+		$(CRDA_PKGDIR)/usr/lib/crda/pubkeys/wens.key.pub.pem
 	@$(call touch)
 
 # ----------------------------------------------------------------------------
