@@ -22,6 +22,8 @@ menuconfig PULSEAUDIO
 	select SPEEXDSP			if PULSEAUDIO_SPEEX
 	select SPEEXDSP_FLOAT_API	if PULSEAUDIO_SPEEX
 	select WEBRTC_AUDIO_PROCESSING1	if PULSEAUDIO_WEBRTC_AEC
+	select FFTW			if PULSEAUDIO_FFTW
+	select FFTW_SINGLE		if PULSEAUDIO_FFTW
 	select UDEV
 	select UDEV_LIBUDEV
 	prompt "pulseaudio                    "
@@ -75,6 +77,13 @@ config PULSEAUDIO_WEBRTC_AEC
 	help
 	  Use the WebRTC audio processing library for echo cancellation. It
 	  provides better quality than the builtin 'Adrian' echo canceller.
+
+config PULSEAUDIO_FFTW
+	bool
+	prompt "FFTW based modules"
+	help
+	  Build the virtual surround sink module, and with D-Bus support
+	  also the equalizer sink module.
 
 endif
 endif
