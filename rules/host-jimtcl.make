@@ -11,12 +11,6 @@
 #
 HOST_PACKAGES-$(PTXCONF_HOST_JIMTCL) += host-jimtcl
 
-#
-# Paths and names
-#
-HOST_JIMTCL	:= $(JIMTCL)
-HOST_JIMTCL_DIR	:= $(HOST_BUILDDIR)/$(HOST_JIMTCL)
-
 # ----------------------------------------------------------------------------
 # Prepare
 # ----------------------------------------------------------------------------
