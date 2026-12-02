@@ -70,6 +70,16 @@ config UTIL_LINUX_ADDPART
 	help
 	  The addpart utility.
 
+config UTIL_LINUX_BLOCKDEV
+	bool
+	prompt "blockdev"
+	depends on !BUSYBOX_BLOCKDEV || ALLYES
+	help
+	  blockdev - Call block device ioctls from the command line.
+
+comment "BusyBox' blockdev is selected!"
+	depends on BUSYBOX_BLOCKDEV
+
 config UTIL_LINUX_CFDISK
 	bool
 	select UTIL_LINUX_FDISKS
@@ -355,6 +365,14 @@ config UTIL_LINUX_CHMEM
 	  The chmem command sets a particular size or range of
 	  memory online or offline.
 
+config UTIL_LINUX_CHOOM
+	bool
+	prompt "choom"
+	help
+	  The choom is used to display and adjust the OOM-killer
+	  score of a running process or to start a new process with
+	  a given score.
+
 config UTIL_LINUX_DMESG
 	bool
 	select UTIL_LINUX_LIBTCOLORS
@@ -547,6 +565,13 @@ config UTIL_LINUX_PIVOT_ROOT
 
 comment "BusyBox' pivot_root is selected!"
 	depends on BUSYBOX_PIVOT_ROOT
+
+config UTIL_LINUX_PRLIMIT
+	bool
+	select UTIL_LINUX_LIBSMARTCOLS
+	prompt "prlimit"
+	help
+	  prlimit is used to get and set process resource limits.
 
 config UTIL_LINUX_READPROFILE
 	bool
