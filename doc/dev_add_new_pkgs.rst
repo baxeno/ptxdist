@@ -213,7 +213,7 @@ take a look into some of the top lines of the generated rule file
 .. code-block:: make
 
     FOO_VERSION	:= 1.1.0
-    FOO_MD5	:=
+    FOO_SHA256	:=
     FOO		:= foo-$(FOO_VERSION)
     FOO_SUFFIX	:= tar.gz
     FOO_URL	:= http://www.foo.com/download/src/$(FOO).$(FOO_SUFFIX)
@@ -229,8 +229,8 @@ PTXdist specific. What does it mean:
 -  ``*_VERSION`` brings in the version number of the release and is used
    for the download and IPKG/OPKG package generation.
 
--  ``*_MD5`` to be sure the correct package has been downloaded, PTXdist
-   checks the given MD5 sum against the archive content. If both sums do
+-  ``*_SHA256`` to be sure the correct package has been downloaded, PTXdist
+   checks the given SHA256 sum against the archive content. If both sums do
    not match, PTXdist rejects the archive and fails the currently
    running build.
 
@@ -289,20 +289,20 @@ in use is correct.
     http://www.foo.com/download/src/foo-1.1.0.tar.gz
 
 The next step would be to extract the archive. But as PTXdist checks the
-MD5 sum in this case, this step will fail, because the ``FOO_MD5``
+SHA256 sum in this case, this step will fail, because the ``FOO_SHA256``
 variable is still empty. Let’s fill it:
 
 .. code-block:: text
 
-    $ md5sum /global_src/foo-1.1.0.tar.gz
-    9a09840ab775a139ebb00f57a587b447
+    $ sha256sum /global_src/foo-1.1.0.tar.gz
+    ef6def46ef1438640001ea3c4c80f1c7adca303f30236a380ba57becda438b0b
 
-This string must be assigned to the FOO_MD5 in our new ``foo.make``
+This string must be assigned to the FOO_SHA256 in our new ``foo.make``
 rule file:
 
 .. code-block:: text
 
-    FOO_MD5		:= 9a09840ab775a139ebb00f57a587b447
+    FOO_SHA256		:= ef6def46ef1438640001ea3c4c80f1c7adca303f30236a380ba57becda438b0b
 
 We are now prepared for the next step:
 
@@ -360,7 +360,7 @@ file and we can simply run:
 
 At this stage things can fail:
 
--  A wrong or no MD5 sum was given
+-  A wrong or no SHA256 sum was given
 
 -  The ``configure`` script is not cross compile aware
 

@@ -151,6 +151,15 @@ Package Definition
   packages. As such, it is required for all packages that create such
   packages. Most target packages fall in this category.
 
+``<PKG>_SHA256``
+  The sha256 checksum of the source archive. PTXdist calculates the checksum
+  before extracting the archive and will abort if does not match. Upstream
+  project occasionally change the content of an archive without releasing a
+  new version. This check helps to ensure that all developers work with the
+  same source code.
+
+  This is the preferred checksum variable for new packages.
+
 ``<PKG>_MD5``
   The md5 checksum of the source archive. PTXdist calculates the checksum
   before extracting the archive and will abort if does not match. Upstream
@@ -159,13 +168,6 @@ Package Definition
   same source code.
 
   This is the legacy alternative to ``<PKG>_SHA256``.
-
-``<PKG>_SHA256``
-  The sha256 checksum of the source archive. PTXdist calculates the checksum
-  before extracting the archive and will abort if does not match. Upstream
-  project occasionally change the content of an archive without releasing a
-  new version. This check helps to ensure that all developers work with the
-  same source code.
 
 ``<PKG>_SUFFIX``
   The archive suffix without the leading '.', e.g. 'tar.gz' or 'zip'. This
@@ -321,7 +323,7 @@ of the corresponding target package if it exists.
   ``<PKG>_PARTS`` can be set to refer to multiple prefixes of
   variable names, usually of the form ``<PKG>_<SUBPART>``, which PTXdist's
   default *get* and *extract* stages will use to resolve additional
-  ``*_VERSION``, ``*_URL``, ``*_MD5`` variables etc. to download and extract
+  ``*_VERSION``, ``*_URL``, ``*_SHA256`` variables etc. to download and extract
   multiple source archives.
 
   For example:
@@ -329,19 +331,19 @@ of the corresponding target package if it exists.
   .. code:: make
 
       FOO_VERSION		:= 1.0
-      FOO_MD5			:= a38714a1713bfd436564d643e169879e
+      FOO_SHA256		:= b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c
       FOO			:= foo-$(FOO_VERSION)
       FOO_URL			:= https://some-server/path/to/$(FOO).tar.gz
       FOO_SOURCE		:= $(SRCDIR)/$(FOO).$(FOO_SUFFIX)
       FOO_DIR			:= $(BUILDDIR)/$(FOO)
 
-      FOO_SUBPART_MD5		:= a38714a1713bfd436564d643e169879e
-      FOO_SUBPART               := subpart-0.9.1
+      FOO_SUBPART_SHA256	:= 7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730
+      FOO_SUBPART		:= subpart-0.9.1
       FOO_SUBPART_URL		:= https://some-server/path/to/$(FOO_SUBPART).tar.gz
       FOO_SUBPART_SOURCE	:= $(SRCDIR)/$(FOO_SUBPART).tar.gz
       FOO_SUBPART_DIR		:= $(BUILDDIR)/$(FOO)/subpart
 
-      FOO_PARTS                 := FOO FOO_SUBPART
+      FOO_PARTS			:= FOO FOO_SUBPART
 
   In this example, the *foo.get* stage will download *foo-1.0.tar.gz* and
   *subpart-0.9.1.tar.gz*.
