@@ -275,9 +275,11 @@ After enabling the menu entry, we can start to check the *get* and
 
     2009-12-21 10:54:48 (170 KB/s) - `/global_src/foo-1.1.0.tar.gz' saved [291190/291190]
 
-This command should start to download the source archive. If it fails,
-we should check our network connection, proxy setup or if the given URL
-in use is correct.
+    ptxdist: error: Checksum for 'foo' (/global_src/foo-1.1.0.tar.gz) missing.
+
+This command should start to download the source archive. If the download
+fails, we should check our network connection, proxy setup or if the given
+URL in use is correct.
 
 .. note:: Sometimes we do not know the content of all the other variables in
   the rule file. To get an idea what content a variable has, we can ask
@@ -288,9 +290,9 @@ in use is correct.
     $ ptxdist print FOO_URL
     http://www.foo.com/download/src/foo-1.1.0.tar.gz
 
-The next step would be to extract the archive. But as PTXdist checks the
-SHA256 sum in this case, this step will fail, because the ``FOO_SHA256``
-variable is still empty. Let’s fill it:
+Even if the download succeeds, the *get* stage fails at the end, as shown
+above: PTXdist checks the downloaded archive against its SHA256 sum, but the
+``FOO_SHA256`` variable is still empty. Let’s fill it:
 
 .. code-block:: text
 
@@ -359,8 +361,6 @@ file and we can simply run:
     finished target foo.prepare
 
 At this stage things can fail:
-
--  A wrong or no SHA256 sum was given
 
 -  The ``configure`` script is not cross compile aware
 
