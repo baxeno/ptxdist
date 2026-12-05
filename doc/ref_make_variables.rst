@@ -333,7 +333,8 @@ of the corresponding target package if it exists.
       FOO_VERSION		:= 1.0
       FOO_SHA256		:= b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c
       FOO			:= foo-$(FOO_VERSION)
-      FOO_URL			:= https://some-server/path/to/$(FOO).tar.gz
+      FOO_SUFFIX		:= tar.gz
+      FOO_URL			:= https://some-server/path/to/$(FOO).$(FOO_SUFFIX)
       FOO_SOURCE		:= $(SRCDIR)/$(FOO).$(FOO_SUFFIX)
       FOO_DIR			:= $(BUILDDIR)/$(FOO)
 
