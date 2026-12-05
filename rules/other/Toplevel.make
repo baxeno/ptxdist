@@ -279,8 +279,9 @@ ptxdist-error-report:
 ptxdist-error-target: ptxdist-error-report
 	@$(error failed)
 
-PHONY += ptxdist-error-target ptxdist-error-report
-# make sure this is executed befor any other target
+PHONY += ptxdist-error-report
+# Make sure this is executed before any other target. ptxdist-error-target
+# must not be phony: since 4.4, make does not remake a phony makefile.
 -include ptxdist-error-target
 endif
 endif
