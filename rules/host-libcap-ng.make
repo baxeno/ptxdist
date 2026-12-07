@@ -22,6 +22,7 @@ HOST_LIBCAP_NG_CONF_TOOL := autoconf
 HOST_LIBCAP_NG_CONF_OPT := \
 	$(HOST_AUTOCONF) \
 	--disable-cap-audit \
+	--disable-deprecated \
 	--without-warn \
 	--without-python \
 	--without-python3
