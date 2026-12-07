@@ -14,8 +14,8 @@ PACKAGES-$(PTXCONF_LIBCAP_NG) += libcap-ng
 #
 # Paths and names
 #
-LIBCAP_NG_VERSION	:= 0.9.6
-LIBCAP_NG_SHA256	:= 399040138e0ca62fa2bcabd63da9af4431a246ef7a654561a0ca3cb00010a539
+LIBCAP_NG_VERSION	:= 1.0
+LIBCAP_NG_SHA256	:= c6d1d1bff16023846300bf73b6b06339a1c0753a9c0557500bc3d71e7764f865
 LIBCAP_NG		:= libcap-ng-$(LIBCAP_NG_VERSION)
 LIBCAP_NG_SUFFIX	:= tar.gz
 LIBCAP_NG_URL		:= \
@@ -37,6 +37,7 @@ LIBCAP_NG_CONF_TOOL := autoconf
 LIBCAP_NG_CONF_OPT := \
 	$(CROSS_AUTOCONF_USR) \
 	--disable-cap-audit \
+	--disable-deprecated \
 	--without-warn \
 	--without-python \
 	--without-python3
