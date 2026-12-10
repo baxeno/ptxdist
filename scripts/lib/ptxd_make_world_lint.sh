@@ -443,7 +443,8 @@ ptxd_make_world_lint_pkg_duplicates() {
 	    host-*|cross-*) ;;
 	    *) continue ;;
 	esac
-	grep -q '^[^ 	]*_VERSION[ 	:]*=' "${file}" || continue
+	PKG="$(sed -n '/^[A-Z_]*PACKAGES-.*\+=/{s/.*+=\s*\(.*\)/\1/p;q}' "${file}" | tr 'a-z-' 'A-Z_')"
+	grep -q "^${PKG}_VERSION[ 	:]*=" "${file}" || continue
 	case "${filename}" in
 	    host-system-*)
 		pattern="/${filename#host-system-}"
