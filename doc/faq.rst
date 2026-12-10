@@ -1,8 +1,8 @@
 Frequently Asked Questions (FAQ)
 --------------------------------
 
-PTXdist does not support to generate some files in a way I need them. What can I do?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+PTXdist does not support generating some files in a way I need them. What can I do?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Answer:
   Everything PTXdist builds is controlled by “package rule files”,
   which in fact are Makefiles (``rules/*.make``). If you modify such a
@@ -15,8 +15,8 @@ Answer:
   Read the section :ref:`ptx_dev_manual` in the Developer’s Manual to get
   more information.
 
-How can I stop PTXdist to build in parallel?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+How can I stop PTXdist from building in parallel?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Question:
   My build fails, but I cannot detect the correct position due to parallel
   building.
@@ -53,7 +53,7 @@ Answer:
 How do I download all required packages at once?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Answer:
-  Run this command prior the build::
+  Run this command prior to the build::
 
       $ ptxdist make get
 
@@ -73,7 +73,7 @@ Answer:
 
       $ ptxdist export-src <archive directory>
 
-  It copies all archives from where are your source archives stored to
+  It copies all archives from where your source archives are stored to
   the path ``<archive directory>`` which can be on your backup media.
 
 OSELAS toolchain fails to start due to missing libraries
@@ -90,7 +90,7 @@ Answer:
   into real files. When you are using such programs to create a
   toolchain archive this toolchain will be broken after extracting it
   again.
-  
+
   Solution: Use archive programs that retain symlinks as they are
   (tar for example). Here is an example of a broken toolchain::
 
@@ -168,7 +168,7 @@ Question:
 Answer:
   The error message is confusing. But this script needs ``/bin/sh`` to
   run. Most of the time this message occurs when ``/bin/sh`` does not
-  exists. Did you enable it in your busybox configuration?
+  exist. Did you enable it in your busybox configuration?
 
 I get the error “ptxdist: archives: command not found”
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

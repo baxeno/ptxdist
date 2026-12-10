@@ -16,13 +16,13 @@ Providing a Bootloader for each Variant
 
 What needs to be done here depends on the hardware and which bootloader is
 used. For example, for **barebox** on i.MX6, images for all variants can be
-generate from one build tree. In this case the default **barebox** packages
+generated from one build tree. In this case the default **barebox** package
 is sufficient.
 
 If different builds are needed, then a new bootloader package for each
 variant can be created. For **barebox** PTXdist provides a template to
 simplify this. For other bootloaders more work is needed to create the
-package rules manually. See :ref:`adding_new_packages` for more details one
+package rules manually. See :ref:`adding_new_packages` for more details on
 how to create a new package.
 
 .. note:: PTXdist looks in ``patches/$(<PKG>)`` for the patches. Symlinks
@@ -39,7 +39,7 @@ template for new packages can be used to create these images. See
 
 In this case, the important part is the ``<PKG>_PKGS`` variable.
 
-There are two ways to mange the package list for the image:
+There are two ways to manage the package list for the image:
 
 1. Creating the package list manually
 
@@ -54,7 +54,7 @@ There are two ways to mange the package list for the image:
 
      EXTRA_PACKAGES-$(PTXCONF_BOARD_A_EXTRA) += board-a-extra
 
-   The resulting package is then added explicitly to on image:
+   The resulting package is then added explicitly to one image:
 
    .. code-block:: make
 

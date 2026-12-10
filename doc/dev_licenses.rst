@@ -27,7 +27,7 @@ Finding licensing information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You should first select and extract the package in question, and then have a
-look at in the extracted package sources (usually something like
+look in the extracted package sources (usually something like
 ``platform-nnn/build-target/mypackage-1.0`` in your BSP, if in doubt see
 ``ptxdist package-info mypackage``).
 
@@ -95,7 +95,7 @@ The important part here is that the project's license and the SPDX identifier
 describe the same licensing terms.
 "Rather close" or "mostly similar" statements are not enough for a match,
 but simple unimportant changes like replacing *"The Author"* with the project's
-maintainer's name, or a change in e-mail adresses, are usually okay.
+maintainer's name, or a change in e-mail addresses, are usually okay.
 
 For software that is not open-source according to the `OSI definition
 <https://opensource.org/osd>`_, use the identifier ``proprietary``.
@@ -189,7 +189,7 @@ No license information at all
 No license - no usage rights!
 
 Definitely report this bug to the upstream maintainer.
-Maybe even point them in the direction of `machine-readablity <https://reuse.software/>`_ :)
+Maybe even point them in the direction of `machine-readability <https://reuse.software/>`_ :)
 
 Adding license files to PTXdist packages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

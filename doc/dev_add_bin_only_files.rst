@@ -56,9 +56,9 @@ Refer :ref:`install_archive` for further information about using the
 ``install_archive`` macro.
 
 Using an archive can be useful to install parts of the root filesystem
-that are not covered by any open source license. Its possible to ship
+that are not covered by any open source license. It's possible to ship
 the binaries within the regular BSP, without the need for their sources.
-However it is possible for the customer to re-create everything required
+However, it is possible for the customer to re-create everything required
 from the BSP to get their target up and running again.
 
 Another use case for the archive method could be the support for

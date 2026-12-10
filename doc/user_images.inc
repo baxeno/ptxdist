@@ -11,7 +11,7 @@ media. To do so, we just run
 
 PTXdist now extracts the content of priorly created *\*.ipk* packages to
 a temporary directory and generates an image out of it. PTXdist supports
-following image types:
+the following image types:
 
 - **hd.img:** contains bootloader, kernel and root files in an ext2
   partition. Mostly used for X86 target systems.

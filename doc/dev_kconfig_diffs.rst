@@ -58,7 +58,7 @@ file, for example::
    KERNEL_DEBUG_REF_CONFIG	:= $(call ptx/in-platformconfigdir, kernelconfig-release)
 
 PTXdist will now automatically generate ``kernelconfig-debug`` from ``kernelconfig-release`` and
-``kernelconfig-debug.diff`` whenever doing and *oldconfig* or *menuconfig* on the *kernel-debug*
+``kernelconfig-debug.diff`` whenever doing *oldconfig* or *menuconfig* on the *kernel-debug*
 package.
 If any symbols were changed by that operation, both the ``kernelconfig-debug.diff`` and the
 ``kernelconfig-debug`` are updated afterwards.

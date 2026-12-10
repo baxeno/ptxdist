@@ -31,7 +31,7 @@ required software components.
 
 -  Adapted files (or generic ones) for run-time configuration
 
--  Patches for all kind of components (to fix bugs or improve features)
+-  Patches for all kinds of components (to fix bugs or improve features)
 
 Some of these information or files are coming from the PTXdist base
 installation (patches for example), but also can be part of the project
@@ -57,7 +57,7 @@ userland, reduced via a collection by some components for a specific
 platform where it makes no sense to build and ship them.
 
 A different use case for collections could be the security of an
-application. While the development is ongoing all kind of debugging and
+application. While the development is ongoing all kinds of debugging and
 logging helpers are part of the root filesystem. But the final
 production root filesystem uses collections to omit all these helpers
 and to reduce the risk of security vulnerability.
@@ -73,9 +73,9 @@ PTXdist can handle the following project variations:
 -  various hardware platforms, one userland configuration, various
    collections
 
--  various hardware platforms, various userland configuration
+-  various hardware platforms, various userland configurations
 
--  various hardware platforms, various userland configuration, various
+-  various hardware platforms, various userland configurations, various
    collections
 
 PTXdist’s build process
@@ -162,7 +162,7 @@ usually needed for daily usage:
     configure and build a PTXdist project.
 
 ``menuconfig``
-    Starts the Kconfig based project configurator for the current
+    Starts the Kconfig based project configurator for the currently
     selected userland configuration. This menu will give us access to
     various userland components that the root filesystem of our target
     should consist of.
@@ -184,12 +184,12 @@ usually needed for daily usage:
 
 ``menuconfig kernel``
     Runs the standard Linux kernel Kconfig to configure the kernel for
-    the current selected platform. To run this feature, the kernel must
+    the currently selected platform. To run this feature, the kernel must
     be already set up for this platform.
 
 ``menuconfig barebox``
     Runs the standard Barebox bootloader Kconfig to configure the bootloader for
-    the current selected platform. To run this feature, the bootloader must
+    the currently selected platform. To run this feature, the bootloader must
     be already set up for this platform.
 
 ``menuconfig collection``
@@ -198,7 +198,7 @@ usually needed for daily usage:
     specific platforms. This is an advanced feature, rarely used.
 
 ``toolchain``
-    Sets up the path to the toolchain used to compile the current
+    Sets up the path to the toolchain used to compile the currently
     selected platform. Without an additional parameter, PTXdist tries
     to guess the toolchain from platform settings. To be successful,
     PTXdist depends on the OSELAS.Toolchains installed to the ``/opt``
@@ -224,8 +224,8 @@ usually needed for daily usage:
 ``collection``
     Used to select the current collection configuration, which is only
     required in special cases. This parameter needs the path to a valid
-    ``collection``. It will generate a soft link called
-    ``selected_collection`` in the project’s main directory. This is an
+    ``collectionconfig``. It will generate a soft link called
+    ``selected_collectionconfig`` in the project’s main directory. This is an
     advanced feature, rarely used.
 
 ``go``
@@ -235,7 +235,7 @@ usually needed for daily usage:
 
 ``images``
     Used at the end of a build to create an image from all userland
-    packages to deploy the target (its flash for example or its hard
+    packages to deploy to the target (its flash for example or its hard
     disk).
 
 ``setup``
@@ -244,9 +244,9 @@ usually needed for daily usage:
 
 For a more complete description refer :ref:`ptxdist_parameter_reference`
 
-All these commands depending on various files a PTXdist based project
-provides. So, running the commands make only sense in directories that
-contains a PTXdist based project. Otherwise PTXdist gets confused and
+All these commands depend on various files a PTXdist based project
+provides. So, running the commands only makes sense in directories that
+contain a PTXdist based project. Otherwise PTXdist gets confused and
 confuses the user with funny error messages.
 
 To show the usage of some listed major subcommands, we are using a

@@ -91,7 +91,7 @@ will show the following console output
 
 The main building blocks in the *userland configuration* menu are:
 
--  Host Options: Some parts of the project are build host relevant only.
+-  Host Options: Some parts of the project are only relevant for the build host.
    For example PTXdist can build the DDD debugger to debug applications
    running on the target.
 
@@ -104,7 +104,7 @@ At this point it could be useful to walk to the whole menus and their
 submenus to get an idea about the amount of features and applications
 PTXdist currently supports.
 
-Note: don't forget to save your changes prior leaving this menu.
+Note: don't forget to save your changes prior to leaving this menu.
 
 Adapting Platform Settings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -129,7 +129,7 @@ The main building blocks in the *platform configuration* menu are:
 -  The kind of image to populate a root filesystem into the target
    system
 
-Note: don't forget to save your changes prior leaving this menu.
+Note: don't forget to save your changes prior to leaving this menu.
 
 Adapting Linux Kernel Settings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -140,7 +140,7 @@ Just run the following command:
 
     $ ptxdist menuconfig kernel
 
-Note: don't forget to save your changes prior leaving this menu.
+Note: don't forget to save your changes prior to leaving this menu.
 
 Adapting Bootloader Settings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -151,7 +151,7 @@ Just run the following command:
 
     $ ptxdist menuconfig barebox
 
-Note: don't forget to save your changes prior leaving this menu.
+Note: don't forget to save your changes prior to leaving this menu.
 
 Making Changes Real
 ~~~~~~~~~~~~~~~~~~~

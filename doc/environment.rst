@@ -52,7 +52,7 @@ PTXdist consists of the following parts:
 The ``ptxdist`` Program:
     ``ptxdist`` is installed on the development host during the
     installation process. ``ptxdist`` is called to trigger any action,
-    like building a software packet, cleaning up the tree etc. Usually
+    like building a software package, cleaning up the tree etc. Usually
     the ``ptxdist`` program is used in a *workspace* directory, which
     contains all project relevant files.
 
@@ -72,7 +72,7 @@ Patches:
 Package Descriptions:
     For each software component there is a “recipe” file, specifying
     which actions have to be done to prepare and compile the software.
-    Additionally, packages contain their configuration sniplet for the
+    Additionally, packages contain their configuration snippet for the
     config system.
 
 Toolchains:
@@ -205,7 +205,7 @@ When the ``configure`` script is finished successfully, we can now run
     $ make
 
 All program parts are being compiled, and if there are no errors, we can
-now install PTXdist into it’s final location. In order to write to
+now install PTXdist into its final location. In order to write to
 ``/usr/local``, this step has to be performed as user *root*:
 
 ::
@@ -313,13 +313,13 @@ contain a hardware floating point unit, but the toolchain generates
 floating point code, it will fail. This is also the case when the
 toolchain builds code for i686 CPUs, but the target is i586.
 
-So in order to make things working consistently it is necessary that the
+So in order to make things work consistently it is necessary that the
 run-time libc is identical with the libc that the compiler was built against.
 
 PTXdist doesn’t contain a pre-built binary toolchain. Remember that it’s
 not a distribution, but a development tool. But it can be used to build a
 toolchain for our target. Building the toolchain usually has only to be
-done once. It may be a good idea to do that over night, because it may
+done once. It may be a good idea to do that overnight, because it may
 take several hours, depending on the target architecture and development
 host power.
 
@@ -576,7 +576,7 @@ for prime time and we can continue with our first project.
 Protecting the Toolchain
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-This step is only relevant for older toolchain version including
+This step is only relevant for older toolchain versions including
 OSELAS.Toolchain-2018.12.0. For later versions, see the next section.
 
 All toolchain components are built with regular user permissions. In
@@ -596,7 +596,7 @@ There are two possibilities:
 
     $ ptxdist-|oselasTCNVendorptxdistversion| images
 
-This creates a tarball in dir ``dist/`` subdirectory. It contains the
+This creates a tarball in the ``dist/`` subdirectory. It contains the
 toolchain with the full path, excluding the ``/opt`` prefix, so it should
 be extracted there.
 

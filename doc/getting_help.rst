@@ -20,7 +20,7 @@ mailing list archive, visit
 
 https://lore.ptxdist.org/ptxdist
 
-Please note again that this mailing list is just related to the PTXdist as a
+Please note again that this mailing list is just related to PTXdist as
 software. For questions regarding your specific BSP, see the following items.
 
 About Working on the Linux Kernel

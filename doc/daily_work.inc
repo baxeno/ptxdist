@@ -10,7 +10,7 @@ tree is managed by Git.
 Cloning the Linux Kernel Source Tree
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In this example we are using the officially Linux kernel development
+In this example we are using the official Linux kernel development
 tree.
 
 .. code-block:: text
@@ -28,7 +28,7 @@ Configuring the PTXdist Project
 
 .. note:: assumption is here, the directory ``~/myprj`` contains a valid PTXdist project.
 
-To make PTXdist use of this kernel source tree, instead of an archive we
+To make PTXdist use this kernel source tree, instead of an archive we
 can simply create a link now:
 
 .. code-block:: text
@@ -54,7 +54,7 @@ Due to this, we must setup:
 
 -  Patches to be used (or not)
 
-Lets setup these topics. We just add the kernel component to it.
+Let's set up these topics. We just add the kernel component to it.
 
 .. code-block:: text
 
@@ -98,7 +98,7 @@ config file**).
 Work Flow
 ~~~~~~~~~
 
-Now it's up to ourself working on the Git based kernel source tree and
+Now it's up to ourselves working on the Git based kernel source tree and
 using PTXdist to include the kernel into the root filesystem.
 
 To configure the kernel source tree, we simply run:
@@ -207,7 +207,7 @@ hints on how to discover these dependencies.
 Dependencies on Shared Libraries
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Getting the missed shared library for example at run-time is something
+Getting the missing shared library for example at run-time is something
 easily done: The dynamic linker prints the missing library to the
 console.
 
@@ -296,7 +296,7 @@ Running an Application made for a different Architecture
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 PTXdist creates a fully working root filesystem with all run-time
-components in ``root/``. Lets assume we made a PTXdist based project for
+components in ``root/``. Let's assume we made a PTXdist based project for
 a CPU. Part of this project is our application ``myapp`` we are
 currently working on. PTXdist builds the root filesystem and also
 compiles our application. It also installs it to ``usr/bin/myapp`` in
@@ -336,7 +336,7 @@ the QEMU in the first console as:
     ptxdistPlatformDir/root$ qemu-<architecture> -g 1234 -cpu <cpu-core> -L . usr/bin/myapp
 
 .. note:: PTXdist always builds a root filesystem ``root/``.
-  It contains all components without debug 
+  It contains all components without debug
   information (all binaries are in the same size as used later on on the
   real target). In addition, each directory that contains binaries also
   contains a ``.debug/`` directory. It contains a file with only the debug
@@ -401,7 +401,7 @@ Now we can step through our application by using the commands *step*,
   library. But be warned: This will enlarge the OSELAS.Toolchain
   installation on your hard disk! When the toolchain was built with the
   debug symbols kept, it will be also possible for GDB to debug C library
-  functions our application calls (so it might worth the disk space).
+  functions our application calls (so it might be worth the disk space).
 
 Migration between Releases
 --------------------------
@@ -416,7 +416,7 @@ one, we do the following step:
 PTXdist will ask us for every new configuration entry what to do. We
 must read and answer these questions carefully. At least we shouldn’t
 answer blindly with ’Y’ all the time because this could lead into a
-broken configuration. On the other hand, using ’N’ all to time is more
+broken configuration. On the other hand, using ’N’ all the time is
 safer. We can still enable interesting new features later on.
 
 Increasing Build Speed
@@ -440,8 +440,8 @@ There are some exceptions:
    These kind of packages build successfully only when building on one
    single CPU core.
 
--  creating the root filesystem images are also done on a single core
-   only
+-  creating the root filesystem images is also done on a single core
+   only.
 
 Manually adjusting CPU Core usage
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -585,7 +585,7 @@ Using a Distributed Compiler
 
 To increase the build speed of a PTXdist project can be done by doing
 more tasks in parallel. PTXdist itself uses all available CPU cores by
-default, but is is limited to the local host. For further speedup a
+default, but it is limited to the local host. For further speedup a
 distributed compilation can be used. This is the task of *ICECC* aka
 *icecream*. With this feature a PTXdist project can make use of all
 available hosts and their CPUs in a local network.
@@ -631,8 +631,8 @@ local CPU.
 
 To really boost the build speed you must increase the tasks to be done
 in parallel manually. Use the ``-ji<x>`` command line option to start
-more tasks at the same time. This command line option just effects one
-package to build at a time. To more increase the build speed use the
+more tasks at the same time. This command line option just affects one
+package to build at a time. To further increase the build speed use the
 ``-je<x>`` command line option as well. This will build also packages in
 parallel.
 
@@ -811,7 +811,7 @@ If this package specific configuration changes, a new hash value will be
 the result and PTXdist can select the matching pre-built archive.
 
 This hash value change is an important fact, as many things outside and
-inside the package can have a big impact of the binary result but
+inside the package can have a big impact on the binary result but
 without a hash value change!
 
 Please be careful when using the pre-built archives if you:
@@ -932,7 +932,7 @@ archives, to free the user from downloading it by him/herself.
 PTXdist supports this requirement by the ``export-src`` parameter. It
 collects all required source archives into one given single directory.
 To do so, the current project must be set up correctly, e.g. the
-``select`` and ``platform`` commands must be ran prior the
+``select`` and ``platform`` commands must be run prior to the
 ``export-src`` step.
 
 If everything is set up correctly we can run the following commands to
@@ -973,7 +973,7 @@ Shared components
 ~~~~~~~~~~~~~~~~~
 
 Some files and their content are used in all three packages types. Most of them
-need your attention and some adaptions and thus listed here.
+need your attention and some adaptions and are thus listed here.
 
 Licence related stuff
 ^^^^^^^^^^^^^^^^^^^^^
@@ -1010,12 +1010,12 @@ PTXdist autotoolized templates come with a few M4 macro files listed below:
    |-- ax_armv7_detection.m4
    `-- ax_floating_point.m4
 
-Note: these files contains M4 macros used in ``configure.ac``.
+Note: these files contain M4 macros used in ``configure.ac``.
 
 The ``ptx.m4`` file contains a list of tests, handy for many projects. They
 end up into options of the final ``configure`` script. These options are mentioned
 in the ``INSTALL`` file (see below). This file is used like some kind of library
-to keep the ``configure.ac`` small. The ``configure.ac`` just call an M4 macro
+to keep the ``configure.ac`` small. The ``configure.ac`` just calls an M4 macro
 from the ``ptx.m4`` file and all details are handled there.
 
 The ``attributes.m4`` file contains various tests for compiler and linker options
@@ -1038,7 +1038,7 @@ remove these files (don't forget to remove them from the EXTRA_DIST variable in
 Note: if you use more non-generic M4 macros in your ``configure.ac`` file,
 don't forget to add their source files to the ``m4/`` directory. This will
 enable any user of your package to re-generate the autotools based files
-without providing all dependencies by themself.
+without providing all dependencies by themselves.
 
 Hints for a User of your Package
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1257,30 +1257,30 @@ file need your attention:
     add a brief description of your library here
 
 **Version**
-    the main revision of the library. Will automatically replaced from
+    the main revision of the library. Will automatically be replaced from
     your settings in ``configure.ac``.
 
 **URL**
-    where to find your library. Will automatically replaced from your
+    where to find your library. Will automatically be replaced from your
     settings in ``configure.ac``.
 
 **Requires**
     space-separated list of modules your library itself depends on and managed
-    by *pkg-config*. The listed modules gets honored for the static
+    by *pkg-config*. The listed modules get honored for the static
     linking case and should not be given again in the *Libs.private*
     line. This line will be filled by the *REQUIRES* variable from the
     ``configure.ac``.
 
 **Requires.private**
     space-separated list of modules your library itself depends on and managed
-    by *pkg-config*. The listed modules gets honored for the static
+    by *pkg-config*. The listed modules get honored for the static
     linking case and should not be given again in the *Libs.private*
     line. This line will be filled by the *REQUIRES* variable from the
     ``configure.ac``.
 
 **Conflicts**
     list of packages your library conflicts with. Will automatically
-    replaced from your CONFLICTS variable settings in ``configure.ac``.
+    be replaced from your CONFLICTS variable settings in ``configure.ac``.
 
 **Libs**
     defines the linker command line content to use your library and link it
@@ -1299,10 +1299,10 @@ file need your attention:
     you must mix CPPFLAGS and CFLAGS here which is a really bad idea.
 
 It is not easy to fully automate the adaption of the pc file. At least
-the lines *Requires*, *Requires.private* and *Libs.private* are hardly to fill
+the lines *Requires*, *Requires.private* and *Libs.private* are hard to fill
 for packages which are highly configurable.
 
-I nice and helpful description about this kind of configuration file can be
+A nice and helpful description about this kind of configuration file can be
 found here:
 
     https://people.freedesktop.org/~dbn/pkg-config-guide.html
@@ -1313,7 +1313,7 @@ Library related Files
 **libfoo.h**
 
 This file will be installed. It defines the API your library provides
-and be used by other applications.
+and can be used by other applications.
 
 **internal.h**
 
@@ -1433,7 +1433,7 @@ non-interactive user, e.g. a different application.
 .. important:: If you want to be able to move code from the executable (and GPL
    licensed) part into the library (and LGPL licensed) part later on, you
    should use the **LGPL license for both parts** from the beginning. Else
-   you may cannot move source code in such a way, because it would require a
+   you cannot to move source code in such a way, because it would require a
    license change for this specific piece of source code (to be pedantic!).
 
 .. _external_dependencies_variants:
@@ -1485,7 +1485,7 @@ image's list, but not its dependency.
 Run-Time only Dependency
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-The other way round is ``if RUNTIME``. This forces the dependency package is
+The other way round is ``if RUNTIME``. This forces the dependency package to be
 part of the final image as well, but PTXdist can improve its build-time job by
 reordering package's build.
 A use case for this run-time dependency can be a package which just installs a
@@ -1600,7 +1600,7 @@ Keep in mind: this approach just enables write support to the ``/var`` directory
 tree, but nothing stored/changed in there at run-time will be persistent and is
 always lost if the system restarts. And each additional RAM disk consumes
 additional main memory, and if applications and tools will fill up the directory
-tree in ``/var`` the machine might run short on memory and slows down
+tree in ``/var`` the machine might run short on memory and slow down
 dramatically.
 
 Thus, it is a good idea to check the amount of data written by applications and

@@ -740,10 +740,10 @@ Setup and Project Actions:
 				    (<path> to binaries)
   select <config>		if there is no selected_ptxconfig file you can
 				select one of several project configs to be used
-  platform <config>		if there is no selected_platform file you can
+  platform <config>		if there is no selected_platformconfig file you can
 				select one of several platform
 				configs to be used
-  collection <config>		if there is no selected_collection file you can
+  collection <config>		if there is no selected_collectionconfig file you can
 				select one of several collection
 				configs to be used
 Build Actions:

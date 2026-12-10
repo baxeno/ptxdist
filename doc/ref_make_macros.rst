@@ -3,7 +3,7 @@
 Rule File Macro Reference
 -------------------------
 
-Rules files in PTXdist are using macros to get things work. Its highly
+Rules files in PTXdist are using macros to get things to work. It's highly
 recommended to use these macros instead of doing something by ourself. Using these
 macros is portable and such easier to maintain in the case a project should be
 upgraded to a more recent PTXdist version.
@@ -15,10 +15,10 @@ it also accepts user and group IDs which are common in all filesystems Linux
 supports. These IDs can be given as numerical values and as text strings.
 In the case text strings are given PTXdist converts them into the
 corresponding numerical value based on the BSP local files :file:`passwd` and :file:`group`.
-If more than one file with these names are present in the BSP PTXdist follows
+If more than one file with these names is present in the BSP PTXdist follows
 its regular rules which one it prefers.
 
-Many paths shown here contains some parts in angle brackets. These have
+Many paths shown here contain some parts in angle brackets. These have
 special meanings in this document.
 
 **<platform>**
@@ -121,8 +121,8 @@ Usage:
 
  $(call compile, <PKG>, <build arguments>)
 
-This macro is very similar to ``world/compile``. The only differences is
-that is uses the specified ``build arguments`` instead of
+This macro is very similar to ``world/compile``. The only difference is
+that it uses the specified ``build arguments`` instead of
 ``<PKG>_MAKE_OPT``. This is useful if ``make`` needs to be called more
 than once in the compile stage.
 
@@ -256,7 +256,7 @@ The ``<source>`` parameter can be:
   parameter in this case to locate the file to copy from. 
   The <destination> is used as path relative to the :ref:`package install
   directory<pkg_pkgdir>`. This only works if the package uses the default
-  or a similar *install* stage. For our *foo* example used source file is
+  or a similar *install* stage. For our *foo* example the used source file is
   ``<platform-dir>/packages/foo-1.1.0/<destination>``.
 
 The ``<dest>`` parameter can be:
@@ -264,7 +264,7 @@ The ``<dest>`` parameter can be:
 * omitted if a directory in target's root filesystem should be created.
   For this case the directory to be created is in the <source> parameter.
 * an absolute path and filename with its root in target's root filesystem.
-  It must start with a slash (``//``). If also the <source>
+  It must start with a slash (``/``). If also the <source>
   parameter was given, the file can be renamed while copying.
   If the <source> parameter was given as a minus
   sign (``-``) the <destination> is also used to
@@ -272,9 +272,9 @@ The ``<dest>`` parameter can be:
   <destination> as ``/usr/bin/foo``, PTXdist
   copies the file ``<platform-dir>/packages/foo-1.1.0/usr/bin/foo``
 
-The ``<strip>`` is a complete optional parameter to prevent
-this macro from the regular stripping process it does on files. Most of the cases
-stripping debug information from files is intended. But some kind of files getting
+The ``<strip>`` is a completely optional parameter to prevent
+this macro from the regular stripping process it does on files. In most cases
+stripping debug information from files is intended. But some kinds of files get
 destroyed when this stripping happens to them. One example is a Linux kernel module.
 If it gets stripped, it can't be loaded into the kernel anymore.
 
@@ -548,7 +548,7 @@ Usage:
 
  $(call install_archive, <package>, <UID>, <GID>, <archive> , <base path>[, <strip>])
 
-Installs archives content into:
+Installs the archive's content into:
 
 * the project's ``<platform-dir>/root/``
 * an ipkg/opkg packet in the project's ``<platform-dir>/packages/``
@@ -660,7 +660,7 @@ It also handles all required links to make the library work at run-time.
 
 An example.
 
-Lets assume the package 'foo-1.0.0' has installed the library ``libfoo`` into
+Let's assume the package 'foo-1.0.0' has installed the library ``libfoo`` into
 its ``<platform-dir>/packages/foo-1.0.0`` at:
 
 * the lib: ``<platform-dir>/packages/foo-1.0.0/usr/lib/libfoo1.so.0.0.0``
@@ -746,8 +746,8 @@ content of the file changes.
 .. _ptx_ifdef:
 .. _ptx_truefalse:
 
-ptx/endis, ptx/disen, ptx/wow, ptx/wwo, ptx/yesno, ptx/truefalse, ptx/falsetrue, ptx/onoff, ptx/ifdef
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ptx/endis, ptx/disen, ptx/wow, ptx/wwo, ptx/yesno, ptx/noyes, ptx/truefalse, ptx/falsetrue, ptx/onoff, ptx/ifdef
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Usage:
 

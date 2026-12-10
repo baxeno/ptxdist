@@ -32,7 +32,7 @@ Setup and Project Actions
 ``platform <config>``
   this action will select a platform
   configuration. This step is only required in projects where no
-  ``selected_platform`` file is present. The <config> argument must point
+  ``selected_platformconfig`` file is present. The <config> argument must point
   to a valid platform configuration file. PTXdist provides this feature to
   enable the user to maintain more than one platform in one project.
   The default location for the configuration file is
@@ -97,7 +97,7 @@ Setup and Project Actions
 ``nconfig [<component>]``
   this action provides a slightly different user experience with the same
   functionality as ``menuconfig``. It can be used instead of ``menuconfig``
-  for all the component described above.
+  for all the components described above.
 
 ``oldconfig [<component>]``, ``allmodconfig [<component>]``, ``allyesconfig [<component>]``, ``allnoconfig [<component>]``, ``alldefconfig [<component>]``, ``randconfig [<component>]``
   this action will run the corresponding kconfig action for the specified
@@ -430,5 +430,5 @@ Options
 ``--create-devpkgs``
   Enable the creation of pre-built package archives. This has the same effect
   as enabling ``PTXCONF_PROJECT_CREATE_DEVPKGS`` in the ``ptxconfig``. This is
-  useful to only create pre-built package in specific circumstances, e.g. in a
+  useful to only create pre-built packages in specific circumstances, e.g. in a
   CI.

@@ -98,7 +98,7 @@ next *prepare* stage step. This stage can be used to generate a ``configure``
 script out of an autotoolized ``configure.ac`` file for example. This separation
 from the *extract* stage is useful to be able to extract a package for a quick
 look into the sources without the need to build all the autotools first. The
-autotoolized PTXdist templates makes use of this feature. Refer
+autotoolized PTXdist templates make use of this feature. Refer
 :ref:`adding_src_autoconf_templates` for further details.
 
 prepare Stage Default Rule
@@ -233,7 +233,7 @@ install.unpack Stage Default Rule
 
 The *install.unpack* is only executed if using :ref:`pre-built
 archives<devpkgs>` is enabled. In this case, it replaces all previous
-stages. Here, the pre-built is extract.
+stages. Here, the pre-built archive is extracted.
 
 install.post Stage Default Rule
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

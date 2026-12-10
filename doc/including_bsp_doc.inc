@@ -19,7 +19,7 @@ Fonts:
      (for the "Portable Document Format", e.g. PDF)
 
 Tools:
-   - *Sphinx* version 1.3.4, better 1.4.2...1.4.9 or >= 1.6.5 (for all kind of document formats)
+   - *Sphinx* version 1.3.4, better 1.4.2...1.4.9 or >= 1.6.5 (for all kinds of document formats)
    - *Sphinx* theme from https://readthedocs.org/
    - *TeX Live 2016* (for the "Portable Document Format", e.g. PDF)
 
@@ -76,7 +76,7 @@ into the final PTXdist manual. To do so, PTXdist handles file replacements and
 additions, while generating the documentation.
 
 File replacement is working in the same manner like for all other files in
-a PTXdist based project: a local file with the same name superseds a global file
+a PTXdist based project: a local file with the same name supersedes a global file
 from PTXdist.
 
 With this mechanism we can replace existing PTXdist documentation or add new one.
@@ -89,11 +89,11 @@ To change or add things less intrusive we can do it on the various ``*.inc``
 files in the PTXdist's ``doc/`` directory which define the content of the
 sections.
 
-For example to change the image createn section's content, we can copy the
+For example to change the image creation section's content, we can copy the
 global PTXdist ``doc/user_images.inc`` into our local ``doc/`` directory and
 adapt it to the behaviour of our project.
 
-In the generic documentation source many text uses variables instead of fixed
+In the generic documentation source much text uses variables instead of fixed
 content. These variables are filled with values extracted from the current PTXdist
 project prior building the final documentation. Since PTXdist projects are bound
 to a defined PTXdist version and toolchain version, this kind of information is
@@ -132,7 +132,7 @@ For example, see the following directory structure::
 
 In this example, the contents of ``index-layer-1-common.rst`` and
 ``index-layer-2-product.rst`` would describe some layer-specific content, or
-even have their own table of contents in the usual reStructuredTest fashion to
+even have their own table of contents in the usual reStructuredText fashion to
 include more sub-sections in separate files.
 The documentation built for the *product-layer* will therefore include a
 section each for the *common* layer documentation, then for the *product-layer*

@@ -6,8 +6,7 @@ rule files. Every developer should use these variables in every single
 line in the **rule file** to avoid any further adaption when external paths
 are changed.
 
-To get their content related to the current project, we can simply run
-a:
+To get their content related to the current project, we can simply run:
 
 ::
 
@@ -27,7 +26,7 @@ Global Variables
 
 ``PTXDIST_WORKSPACE``
   Everything that references ``PTXDIST_WORKSPACE`` will use the active
-  projects’s folder.
+  project’s folder.
 
 ``PTXDIST_SYSROOT_CROSS``
   ``PTXDIST_SYSROOT_CROSS`` points to a directory tree all cross relevant
@@ -153,8 +152,8 @@ Package Definition
 
 ``<PKG>_SHA256``
   The sha256 checksum of the source archive. PTXdist calculates the checksum
-  before extracting the archive and will abort if does not match. Upstream
-  project occasionally change the content of an archive without releasing a
+  before extracting the archive and will abort if it does not match. Upstream
+  projects occasionally change the content of an archive without releasing a
   new version. This check helps to ensure that all developers work with the
   same source code.
 
@@ -162,8 +161,8 @@ Package Definition
 
 ``<PKG>_MD5``
   The md5 checksum of the source archive. PTXdist calculates the checksum
-  before extracting the archive and will abort if does not match. Upstream
-  project occasionally change the content of an archive without releasing a
+  before extracting the archive and will abort if it does not match. Upstream
+  projects occasionally change the content of an archive without releasing a
   new version. This check helps to ensure that all developers work with the
   same source code.
 
@@ -202,7 +201,7 @@ Package Definition
   If no source archive is available, PTXdist can get the source from
   revision control systems. 'git' and 'svn' are currently supported. Note
   that this cannot be used to follow a branch! PTXdist will create the
-  archive defined ``<PKG>_SOURCE`` and use it if available.
+  archive defined by ``<PKG>_SOURCE`` and use it if available.
 
   Git URLs must either start with 'git://' or end with '.git'. They have a
   mandatory ``tag=<tagname>`` option.
@@ -361,7 +360,7 @@ of the corresponding target package if it exists.
   default is ``YES`` for cmake packages and ``NO`` for everything else.
   It will use ``$(<PKG>_DIR)-build`` as build directory.
 
-  This is especially useful for ``file://`` URLS that point to directories to
+  This is especially useful for ``file://`` URLs that point to directories to
   keep the source tree free of build files.
 
   ``KEEP`` can be used instead of ``YES``. In this case the build tree is
@@ -393,7 +392,7 @@ Build Environment for all Stages
   Instead, wrapper scripts are called that expand the command line before
   calling the actual tool. These variables can be used to influence these
   wrappers. The specified flags are added to the command line when
-  appropriate. In most cases this it the preferred way to add additional
+  appropriate. In most cases this is the preferred way to add additional
   flags. Adding them via environment variables or ``make`` arguments can
   have unexpected side effects, such as overwriting existing defaults.
 
@@ -487,21 +486,21 @@ Compile Stage
 ^^^^^^^^^^^^^
 
 ``<PKG>_MAKE_ENV``
-  This variables defines additional environment variables for the compile
+  This variable defines additional environment variables for the compile
   stage. In most cases this variable remains undefined because all
   necessary defines are picked up in the prepare stage. For python/python3
   packages PTXdist will use the default value from ``<PKG>_CONF_ENV``.
   For packages without configuration tool this must be set correctly,
-  usually based on the ``<PKG>_CONF_ENV`` default values, e,g.
+  usually based on the ``<PKG>_CONF_ENV`` default values, e.g.
   ``$(CROSS_ENV)`` for target packages.
 
 ``<PKG>_MAKE_OPT``
-  This variables defines additional parameters to be forwarded to ``make`` in
+  This variable defines additional parameters to be forwarded to ``make`` in
   order to build the package. It defaults to nothing to let ``make`` traditionally
   build the first defined target.
 
 ``<PKG>_MAKE_PAR``
-  This variables informs PTXdist, if this package can be built in parallel. Some
+  This variable informs PTXdist, if this package can be built in parallel. Some
   (mostly very smart selfmade) buildsystems fail doing so. In this case this
   variable can be set to ``NO``. PTXdist will then build this package with one
   CPU only. The default is, to build packages in parallel.
@@ -519,7 +518,7 @@ Install Stage
 .. _pkg_pkgdir:
 
 ``<PKG>_PKGDIR``
-  This variable must not be set by the user. It defines package
+  This variable must not be set by the user. It defines the package
   install directory. All files will be installed relative to this
   directory. It can be used by manual install stages. It is defined as
   ``$(PKGDIR)/$(<PKG>)`` which expands to

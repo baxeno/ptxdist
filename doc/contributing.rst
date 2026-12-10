@@ -30,13 +30,13 @@ To do this you have to sign your patches (or the ones you forward).
 If you can certify the below::
 
    Developer's Certificate of Origin 1.1
-   
+
    By making a contribution to this project, I certify that:
-   
+
    (a) The contribution was created in whole or in part by me and I
        have the right to submit it under the open source license
        indicated in the file; or
-   
+
    (b) The contribution is based upon previous work that, to the best
        of my knowledge, is covered under an appropriate open source
        license and I have the right under that license to submit that
@@ -44,11 +44,11 @@ If you can certify the below::
        by me, under the same open source license (unless I am
        permitted to submit under a different license), as indicated
        in the file; or
-   
+
    (c) The contribution was provided directly to me by some other
        person who certified (a), (b) or (c) and I have not modified
        it.
-   
+
    (d) I understand and agree that this project and the contribution
        are public and that a record of the contribution (including all
        personal information I submit with it, including my sign-off) is
@@ -136,7 +136,7 @@ in mind:
 -  There may be patches for the old version. Make sure they are updated as
    well, or removed if they are no longer needed.
    Running ``ptxdist lint`` will tell you about this.
--  Run ``ptxdist licensecheck [<pkg>]`` to make sure that the checksum of
+-  Run ``ptxdist licensecheck [<pkg>]`` to make sure that the checksums of
    pinned-down license files haven't changed.
 
    If the license file has changed, look at the difference between the old and
@@ -158,9 +158,9 @@ sections. These are meant as a helper to simplify creating custom stages.
 Any remaining default stages must be removed.
 
 All submissions should be checked with ``ptxdist lint``. It does basic
-sanity checks and finds some typical errors. Old patches that where not
-updated of removed after a version bump. Unknown PTXCONF_* variables or
-macros used in menu files. There are often typos or the variables was just
+sanity checks and finds some typical errors. Old patches that were not
+updated or removed after a version bump. Unknown PTXCONF_* variables or
+macros used in menu files. These are often typos or the variables were just
 removed.
 
 New packages must also have licensing information in the ``<PKG>_LICENSE``
@@ -180,7 +180,7 @@ tree. It should be used to determine which build system options should be
 specified for a package. Currently, only **autoconf**, **meson** and
 **cmake** based packages are supported.
 
-It provides a diff between two lists of options. These list are generated
+It provides a diff between two lists of options. These lists are generated
 from the options specified in the package Makefile and from the source tree
 of the package.
 
@@ -201,7 +201,7 @@ needed. This tool contains a blacklist to filter out these options.
 ``-n <new>, --new-src <new>``
     The new source directory
 
-``-s <only, --only-src <only``
+``-s <only>, --only-src <only>``
     The only source directory
 
 ``--sort``
