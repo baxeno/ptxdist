@@ -67,7 +67,6 @@ HOST_LIBCURL_CONF_OPT	:= \
 	--disable-negotiate-auth \
 	--disable-aws \
 	--disable-httpsig \
-	--disable-ntlm \
 	--enable-unix-sockets \
 	--disable-cookies \
 	--enable-socketpair \
