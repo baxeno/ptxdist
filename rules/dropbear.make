@@ -16,8 +16,8 @@ PACKAGES-$(PTXCONF_DROPBEAR) += dropbear
 #
 # Paths and names
 #
-DROPBEAR_VERSION	:= 2026.94
-DROPBEAR_SHA256		:= e098034a843699200c8c977a991fff73159735bf795d5f72ef672c41a6b1ae81
+DROPBEAR_VERSION	:= 2026.95
+DROPBEAR_SHA256		:= 931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36
 DROPBEAR		:= dropbear-$(DROPBEAR_VERSION)
 DROPBEAR_SUFFIX		:= tar.bz2
 DROPBEAR_URL		:= \
@@ -52,7 +52,6 @@ DROPBEAR_CONF_OPT 	:= \
 	--$(call ptx/disen, PTXCONF_DROPBEAR_DIS_OPENPTY)-openpty \
 	--$(call ptx/disen, PTXCONF_DROPBEAR_DIS_SYSLOG)-syslog \
 	--enable-shadow \
-	--disable-plugin-deprecated \
 	--disable-fuzz \
 	--enable-bundled-libtom \
 	--$(call ptx/disen, PTXCONF_DROPBEAR_DIS_LASTLOG)-lastlog \
@@ -62,7 +61,8 @@ DROPBEAR_CONF_OPT 	:= \
 	--$(call ptx/disen, PTXCONF_DROPBEAR_DIS_WTMPX)-wtmpx \
 	--disable-loginfunc \
 	--$(call ptx/disen, PTXCONF_DROPBEAR_DIS_PUTUTLINE)-pututline \
-	--$(call ptx/disen, PTXCONF_DROPBEAR_DIS_PUTUTXLINE)-pututxline
+	--$(call ptx/disen, PTXCONF_DROPBEAR_DIS_PUTUTXLINE)-pututxline \
+	--$(call ptx/endis, PTXDIST_Y2038)-year2038
 
 DROPBEAR_LOCALOPTIONS	:= $(DROPBEAR_DIR)/localoptions.h
 
